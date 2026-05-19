@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Eletropar Serviços Elétricos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#020817;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* MENU */
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:999;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(0,183,255,0.2);
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-family:'Orbitron', sans-serif;
+    font-size:2rem;
+    font-weight:800;
+    color:#00bfff;
+    text-shadow:0 0 10px #00bfff;
+}
+
+.menu{
+    display:flex;
+    gap:30px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:#00bfff;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)),
+    url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:120px 20px 60px;
+    position:relative;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, transparent, #020817);
+}
+
+.hero-content{
+    max-width:1200px;
+    width:100%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.hero-text h1{
+    font-family:'Orbitron', sans-serif;
+    font-size:5rem;
+    line-height:1;
+    color:#00bfff;
+    text-shadow:0 0 20px #00bfff;
+    margin-bottom:20px;
+}
+
+.hero-text h2{
+    font-size:1.3rem;
+    font-weight:300;
+    letter-spacing:3px;
+    margin-bottom:30px;
+    color:#d7ecff;
+}
+
+.hero-text p{
+    color:#c7ddf5;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:18px 35px;
+    background:#00bfff;
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(0,191,255,0.4);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    background:#0099dd;
+}
+
+.contact-box{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(0,191,255,0.25);
+    border-radius:25px;
+    padding:40px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 25px rgba(0,191,255,0.15);
+}
+
+.contact-box h3{
+    font-size:2rem;
+    color:#00bfff;
+    margin-bottom:15px;
+}
+
+.phone{
+    font-size:2.2rem;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.name{
+    color:#9edcff;
+    font-size:1.4rem;
+    margin-bottom:25px;
+}
+
+.region{
+    line-height:1.8;
+    color:#d0e7ff;
+}
+
+/* SERVIÇOS */
+
+section{
+    padding:100px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    font-family:'Orbitron', sans-serif;
+    color:#00bfff;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#bdd8f5;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.service-card{
+    background:#071326;
+    border-radius:20px;
+    padding:40px 30px;
+    text-align:center;
+    border:1px solid rgba(0,191,255,0.15);
+    transition:0.4s;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(0,191,255,0.25);
+}
+
+.service-icon{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.service-card h3{
+    color:#00bfff;
+    margin-bottom:15px;
+}
+
+/* DIFERENCIAIS */
+
+.features{
+    background:#040d1d;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.feature-box{
+    background:#09172b;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.feature-box h3{
+    margin-top:15px;
+    color:#00bfff;
+}
+
+/* CONTATO */
+
+.contact{
+    text-align:center;
+}
+
+.contact h3{
+    font-size:2rem;
+    margin-bottom:20px;
+    color:#00bfff;
+}
+
+.contact p{
+    margin-bottom:30px;
+    color:#d2e7ff;
+}
+
+/* FOOTER */
+
+footer{
+    background:#01060f;
+    text-align:center;
+    padding:30px;
+    border-top:1px solid rgba(0,191,255,0.1);
+    color:#7ebde8;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .hero-content{
+        grid-template-columns:1fr;
+    }
+
+    .hero-text h1{
+        font-size:3rem;
+    }
+
+    .menu{
+        gap:15px;
+        font-size:14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">ELETROPAR</div>
+
+        <div class="menu">
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#diferenciais">Diferenciais</a>
+            <a href="#contato">Contato</a>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <h1>ELETROPAR</h1>
+
+            <h2>SERVIÇOS ELÉTRICOS</h2>
+
+            <p>
+                Especialistas em instalações elétricas residenciais,
+                comerciais e manutenção em geral. Atendimento rápido,
+                seguro e profissional em Maringá e região.
+            </p>
+
+            <a href="https://wa.me/5544997214951" class="btn">
+                Chamar no WhatsApp
+            </a>
+
+        </div>
+
+        <div class="contact-box">
+
+            <h3>Atendimento</h3>
+
+            <div class="phone">
+                (44) 99721-4951
+            </div>
+
+            <div class="name">
+                Gibson
+            </div>
+
+            <div class="region">
+                Atendemos em <strong>Maringá e região</strong>,
+                oferecendo serviços elétricos com qualidade,
+                segurança e ótimo custo-benefício.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVIÇOS -->
+
+<section id="servicos">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Serviços</h2>
+            <p>Conheça nossos principais serviços elétricos</p>
+        </div>
+
+        <div class="services">
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Disjuntores e Padrões</h3>
+                <p>
+                    Instalação e manutenção de padrões elétricos
+                    e troca de disjuntores.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💡</div>
+                <h3>Iluminação</h3>
+                <p>
+                    Projetos e instalação de iluminação residencial
+                    e comercial.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔌</div>
+                <h3>Instalações em Geral</h3>
+                <p>
+                    Serviços completos de elétrica com segurança
+                    e qualidade.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DIFERENCIAIS -->
+
+<section class="features" id="diferenciais">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Diferenciais</h2>
+            <p>Compromisso com qualidade e rapidez</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-box">
+                <div style="font-size:3rem;">⏰</div>
+                <h3>Atendimento Rápido</h3>
+            </div>
+
+            <div class="feature-box">
+                <div style="font-size:3rem;">🏆</div>
+                <h3>Garantia e Qualidade</h3>
+            </div>
+
+            <div class="feature-box">
+                <div style="font-size:3rem;">💰</div>
+                <h3>Menores Preços</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTATO -->
+
+<section class="contact" id="contato">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Contato</h2>
+            <p>Entre em contato agora mesmo</p>
+        </div>
+
+        <h3>Fale com Gibson</h3>
+
+        <p>
+            Atendimento em Maringá e toda região.
+        </p>
+
+        <a href="https://wa.me/5544997214951" class="btn">
+            WhatsApp
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2025 Eletropar Serviços Elétricos - Maringá e Região
+</footer>
+
+</body>
+</html>
